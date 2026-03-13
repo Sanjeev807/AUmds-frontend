@@ -20,27 +20,31 @@ export function ConfiguratorPage() {
   })
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
-      <Card className="space-y-4 p-4">
-        <h2 className="text-xl font-semibold">Configuration</h2>
-        <label className="block space-y-2 text-sm">
-          <span>Name</span>
+    <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+      <Card className="space-y-5 p-6 h-fit sticky top-4">
+        <h2 className="text-2xl font-bold text-indigo-300">Configuration</h2>
+        <label className="block space-y-2">
+          <span className="text-sm font-medium text-slate-200">Name</span>
           <Input
             value={config.name}
             onChange={(event) => setConfig({ name: event.target.value })}
-            placeholder="Config name"
+            placeholder="My Configuration"
           />
         </label>
-        <label className="block space-y-2 text-sm">
-          <span>Color</span>
-          <Input
-            type="color"
-            value={config.color}
-            onChange={(event) => setConfig({ color: event.target.value })}
-          />
+        <label className="block space-y-2">
+          <span className="text-sm font-medium text-slate-200">Color</span>
+          <div className="flex items-center gap-3">
+            <Input
+              type="color"
+              value={config.color}
+              onChange={(event) => setConfig({ color: event.target.value })}
+              className="h-10 w-16 cursor-pointer"
+            />
+            <span className="text-sm text-slate-300">{config.color}</span>
+          </div>
         </label>
-        <label className="block space-y-2 text-sm">
-          <span>Roughness ({config.roughness.toFixed(2)})</span>
+        <label className="block space-y-2">
+          <span className="text-sm font-medium text-slate-200">Roughness: {config.roughness.toFixed(2)}</span>
           <Input
             type="range"
             min={0}
@@ -48,10 +52,11 @@ export function ConfiguratorPage() {
             step={0.05}
             value={config.roughness}
             onChange={(event) => setConfig({ roughness: Number(event.target.value) })}
+            className="cursor-pointer"
           />
         </label>
-        <label className="block space-y-2 text-sm">
-          <span>Metalness ({config.metalness.toFixed(2)})</span>
+        <label className="block space-y-2">
+          <span className="text-sm font-medium text-slate-200">Metalness: {config.metalness.toFixed(2)}</span>
           <Input
             type="range"
             min={0}
@@ -59,21 +64,24 @@ export function ConfiguratorPage() {
             step={0.05}
             value={config.metalness}
             onChange={(event) => setConfig({ metalness: Number(event.target.value) })}
+            className="cursor-pointer"
           />
         </label>
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex items-center gap-3 text-sm">
           <input
             checked={config.autoRotate}
             onChange={(event) => setConfig({ autoRotate: event.target.checked })}
             type="checkbox"
+            className="w-4 h-4 rounded cursor-pointer"
           />
-          Auto rotate
+          <span className="text-slate-200">Auto rotate</span>
         </label>
 
         <Button
-          className="w-full"
+          className="w-full mt-6"
           onClick={() => mutation.mutate(config)}
           disabled={!token || mutation.isPending}
+          size="lg"
         >
           {mutation.isPending ? 'Saving...' : token ? 'Save configuration' : 'Login to save'}
         </Button>

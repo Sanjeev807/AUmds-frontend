@@ -38,38 +38,47 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <Card className="p-6">
-        <h1 className="mb-4 text-2xl font-semibold">{isRegister ? 'Create account' : 'Login'}</h1>
-        <form className="space-y-3" onSubmit={onSubmit}>
+      <Card className="p-8">
+        <h1 className="mb-6 text-3xl font-bold text-indigo-300">{isRegister ? 'Create account' : 'Welcome back'}</h1>
+        <form className="space-y-4" onSubmit={onSubmit}>
           {isRegister && (
+            <div>
+              <label className="block text-sm font-medium text-slate-200 mb-2">Name</label>
+              <Input
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="John Doe"
+                required
+              />
+            </div>
+          )}
+          <div>
+            <label className="block text-sm font-medium text-slate-200 mb-2">Email</label>
             <Input
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder="Name"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              type="email"
+              placeholder="you@example.com"
               required
             />
-          )}
-          <Input
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            type="email"
-            placeholder="Email"
-            required
-          />
-          <Input
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            type="password"
-            placeholder="Password"
-            required
-          />
-          {error ? <p className="text-sm text-rose-400">{error}</p> : null}
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-200 mb-2">Password</label>
+            <Input
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              type="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          {error ? <p className="text-sm text-red-400 bg-red-900/20 rounded px-3 py-2">{error}</p> : null}
           <Button className="w-full" type="submit" disabled={loading}>
-            {loading ? 'Please wait...' : isRegister ? 'Register' : 'Login'}
+            {loading ? 'Please wait...' : isRegister ? 'Register' : 'Sign in'}
           </Button>
         </form>
-        <Button className="mt-3 w-full" variant="ghost" onClick={() => setIsRegister((prev) => !prev)}>
-          {isRegister ? 'Have an account? Login' : 'Need an account? Register'}
+        <Button className="mt-4 w-full" variant="outline" onClick={() => setIsRegister((prev) => !prev)}>
+          {isRegister ? 'Have an account? Sign in' : 'Need an account? Register'}
         </Button>
       </Card>
     </div>

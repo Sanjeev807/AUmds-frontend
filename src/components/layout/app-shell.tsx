@@ -7,7 +7,7 @@ function NavItem({ to, label }: { to: string; label: string }) {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `text-sm ${isActive ? 'text-indigo-300' : 'text-slate-300 hover:text-white'}`
+        `text-sm font-medium transition ${isActive ? 'text-indigo-300' : 'text-slate-200 hover:text-indigo-300'}`
       }
     >
       {label}
@@ -27,8 +27,8 @@ export function AppShell() {
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-3 md:px-6">
-      <header className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
-        <Link to="/" className="text-lg font-semibold text-white">
+      <header className="mb-4 flex items-center justify-between rounded-xl border border-slate-700 bg-slate-800/90 px-4 py-3 shadow-lg">
+        <Link to="/" className="text-xl font-bold text-indigo-300 hover:text-indigo-200 transition">
           3D Configurator
         </Link>
         <nav className="flex items-center gap-4">
